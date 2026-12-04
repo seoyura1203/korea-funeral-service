@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { SHOW_REVIEWS } from "@/lib/site-config";
 
 import PageHeader from "@/components/layout/PageHeader";
 import { getAllReviews } from "@/lib/queries";
@@ -12,6 +15,7 @@ export const metadata: Metadata = {
 export const revalidate = 0;
 
 export default async function ReviewsPage() {
+  if (!SHOW_REVIEWS) notFound();
   const reviews = await getAllReviews();
 
   return (

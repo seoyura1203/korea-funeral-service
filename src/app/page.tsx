@@ -15,7 +15,7 @@ import MasterIntroSection from "@/components/sections/MasterIntroSection";
 import EmergencyCallSection from "@/components/sections/EmergencyCallSection";
 import { getLatestReviews, getSiteSettings } from "@/lib/queries";
 import { productPlans } from "@/lib/products-data";
-import { siteConfig } from "@/lib/site-config";
+import { SHOW_REVIEWS, siteConfig } from "@/lib/site-config";
 import { homeFaqs } from "@/lib/faq-data";
 import { faqJsonLd, organizationJsonLd } from "@/lib/structured-data";
 
@@ -60,7 +60,7 @@ export default async function HomePage() {
       <ServiceCards />
       <MasterIntroSection />
       <EmergencyCallSection phone={phone} />
-      <ReviewsPreview reviews={reviews} />
+      {SHOW_REVIEWS && <ReviewsPreview reviews={reviews} />}
       <HistorySection />
       <FaqSection />
       <QuickContactBar phone={phone} />

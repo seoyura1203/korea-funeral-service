@@ -1,3 +1,7 @@
+// 고객후기 공개 여부. false면 메인 후기 섹션·메뉴·고객후기 페이지(404)·사이트맵에서 모두 숨깁니다.
+// (어드민의 후기 데이터는 그대로 보관됩니다. 다시 보이게 하려면 true로 바꾸세요.)
+export const SHOW_REVIEWS = false;
+
 export const siteConfig = {
   name: "한국장례상조",
   nameEn: "Korea Funeral Sangjo",
@@ -54,10 +58,8 @@ export const mainNav: NavItem[] = [
     title: "절차안내",
     href: "/services/process",
   },
-  {
-    title: "고객후기",
-    href: "/support/reviews",
-  },
+  // 고객후기는 SHOW_REVIEWS가 true일 때만 메뉴에 노출됩니다.
+  ...(SHOW_REVIEWS ? [{ title: "고객후기", href: "/support/reviews" }] : []),
   {
     title: "상담문의",
     href: "/contact",

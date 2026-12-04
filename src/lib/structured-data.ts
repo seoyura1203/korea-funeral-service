@@ -8,20 +8,20 @@ import { siteConfig } from "@/lib/site-config";
 const BASE_URL = "https://kuijeon.com";
 
 // "서울지부 | 서울시 …;본사 | 경남 창원시 …" 형태의 주소 문자열을 분리합니다.
-function parseAddresses(raw: string) {
-  return raw
+// 구조화 데이터에는 대표 주소 하나(본사)만 넣습니다. 본사가 없으면 첫 번째 주소를 씁니다.
+function parseAddress(raw: string) {
+  const entries = raw
     .split(";")
     .map((v) => v.trim())
-    .filter(Boolean)
-    .map((v) => {
-      const [label, ...rest] = v.split("|").map((s) => s.trim());
-      const street = rest.length ? rest.join(" ") : label;
-      return {
-        "@type": "PostalAddress",
-        streetAddress: street,
-        addressCountry: "KR",
-      };
-    });
+    .filter(Boolean);
+  const main = entries.find((v) => v.startsWith("본사")) ?? entries[0] ?? "";
+  const [label, ...rest] = main.split("|").map((s) => s.trim());
+  const street = rest.length ? rest.join(" ") : label;
+  return {
+    "@type": "PostalAddress",
+    streetAddress: street,
+    addressCountry: "KR",
+  };
 }
 
 // 전화번호 "1670-1024" → "+82-1670-1024" (대표번호는 국가번호 뒤에 0 없이 붙입니다)
@@ -43,7 +43,7 @@ export function organizationJsonLd(opts?: { phone?: string; email?: string }) {
     url: BASE_URL,
     telephone: toInternational(phone),
     email,
-    address: parseAddresses(siteConfig.address),
+    address: parseAddress(siteConfig.address),
     areaServed: { "@type": "Country", name: "대한민국" },
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
