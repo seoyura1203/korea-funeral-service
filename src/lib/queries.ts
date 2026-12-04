@@ -304,6 +304,15 @@ export async function createConsultation(
       };
     }
 
+    // 전송 성공 직후에만 GA4 전환 이벤트를 보냅니다. (개인정보는 포함하지 않음)
+    if (typeof window !== "undefined") {
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.(
+        "event",
+        "generate_lead",
+        { form_name: "consult" }
+      );
+    }
+
     return { success: true };
   } catch (err) {
     console.error("[queries] createConsultation 실패:", err);
