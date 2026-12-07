@@ -88,7 +88,6 @@ export default async function GuideArticlePage({
               {guide.title}
             </h1>
             <p className="mt-4 text-center text-sm text-muted-foreground">
-              수정일{" "}
               <time dateTime={guide.updated}>{formatGuideDate(guide.updated)}</time>
             </p>
 
@@ -212,7 +211,7 @@ export default async function GuideArticlePage({
                       >
                         <span className="font-medium">{r.title}</span>
                         <span className="mt-1 block text-xs text-muted-foreground">
-                          수정일 {formatGuideDate(r.updated)}
+                          {formatGuideDate(r.updated)}
                         </span>
                       </Link>
                     </li>

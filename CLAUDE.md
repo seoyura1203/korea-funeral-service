@@ -21,7 +21,7 @@
 - SEO: 페이지별 제목·설명·canonical은 `src/lib/seo.ts`, JSON-LD는 `src/lib/structured-data.ts`, 사이트맵/robots는 `src/app/sitemap.ts`, `robots.ts`
 - FAQ 문구: `src/lib/faq-data.ts` (메인·/support/faq·구조화 데이터가 같이 사용)
 - 고객후기: `SHOW_REVIEWS`(`site-config.ts`)가 false라 메인 섹션·메뉴·페이지·사이트맵에서 숨김. true로 바꾸면 복구
-- 장례 정보 글: `content/guide/*.md` 파일 1개 = 글 1개 (형식은 `content/guide/README.md`). 외부 패키지 없이 `src/lib/frontmatter.ts`, `markdown.ts`로 변환
+- 장례 정보 글: `content/guide/*.md` 파일 1개 = 글 1개 (형식·글쓰기 규칙은 `content/guide/README.md`). 외부 패키지 없이 `src/lib/frontmatter.ts`, `markdown.ts`로 변환. 목록(`/guide`)은 탭(전체+카테고리)·2컬럼 카드(모바일 1컬럼, `components/guide/GuideList.tsx`), 날짜만 표시('수정일' 문구 쓰지 않음). 새 글은 먼저 초안만 보여 주고 사용자가 "올려 줘"라고 하면 저장
 - 추적 코드: 구글 태그 매니저 GTM-N2TPF534(GA4 G-H98JTTGKQ3) `src/components/layout/GoogleTag.tsx`, 네이버 분석 `NaverAnalytics.tsx`, 네이버 사이트 인증은 `app/layout.tsx`. 모두 공개 사이트에만 적용(/admin 제외). 전화·카톡 클릭(`phone_click`, `kakao_click`)과 상담 신청 성공(`generate_lead`) 이벤트가 있으니 건드리지 말 것
 - 상담 신청: 모든 폼이 `createConsultation()`(`queries.ts`) → `/api/consultations` → Supabase 저장 + 이메일 알림
 
