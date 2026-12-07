@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 
 import PageHeader from "@/components/layout/PageHeader";
 
-export const metadata: Metadata = {
-  title: "절차안내",
-  description: "임종 연락부터 빈소 마련, 입관, 조문, 발인, 장지 안치까지 장례 절차를 단계별로 쉽게 안내합니다.",
-};
+import { buildMetadata, PAGE_SEO } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata(PAGE_SEO.process);
 
 const steps = [
   {

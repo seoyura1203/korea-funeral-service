@@ -3,11 +3,9 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
 import EstimateWizard from "@/components/estimate/EstimateWizard";
 
-export const metadata: Metadata = {
-  title: "셀프 견적",
-  description:
-    "몇 가지 선택만으로 나에게 맞는 장례 상품의 예상 비용을 바로 확인해 보세요.",
-};
+import { buildMetadata, PAGE_SEO } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata(PAGE_SEO.estimate);
 
 export default function EstimatePage() {
   return (

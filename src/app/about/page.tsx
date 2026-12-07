@@ -13,11 +13,9 @@ import {
 } from "@/components/ui/card";
 import { history } from "@/lib/history-data";
 
-export const metadata: Metadata = {
-  title: "회사소개",
-  description:
-    "한국장례상조의 인사말, 경영철학, 주요 연혁을 소개합니다.",
-};
+import { buildMetadata, PAGE_SEO } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata(PAGE_SEO.about);
 
 const values = [
   {

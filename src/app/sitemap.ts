@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { getAllGuides } from "@/lib/guide";
 import { SHOW_REVIEWS } from "@/lib/site-config";
 
 const BASE_URL = "https://kuijeon.com";
@@ -26,10 +27,29 @@ const routes: { path: string; priority: number; changeFrequency: "weekly" | "mon
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return routes.map((r) => ({
+  const pages: MetadataRoute.Sitemap = routes.map((r) => ({
     url: `${BASE_URL}${r.path === "/" ? "" : r.path}`,
     lastModified: now,
     changeFrequency: r.changeFrequency,
     priority: r.priority,
   }));
+
+  // '장례 정보' 글은 content/guide 파일을 읽어 자동으로 추가합니다. (lastmod = 글의 updated)
+  const guides = getAllGuides();
+  const guideEntries: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE_URL}/guide`,
+      lastModified: guides[0] ? new Date(guides[0].updated) : now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...guides.map((g) => ({
+      url: `${BASE_URL}/guide/${g.slug}`,
+      lastModified: new Date(g.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+  ];
+
+  return [...pages, ...guideEntries];
 }

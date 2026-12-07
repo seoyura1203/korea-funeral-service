@@ -11,10 +11,9 @@ import {
 import { faqs } from "@/lib/faq-data";
 import { faqJsonLd } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "자주 묻는 질문",
-  description: "장례 비용 안내, 심야 상담, 지방 서비스, 장지 선택 등 장례에 대해 자주 묻는 질문과 답변을 모았습니다.",
-};
+import { buildMetadata, PAGE_SEO } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata(PAGE_SEO.faq);
 
 export default function FaqPage() {
   return (

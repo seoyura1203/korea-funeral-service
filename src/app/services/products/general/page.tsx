@@ -2,18 +2,21 @@ import type { Metadata } from "next";
 
 import PageHeader from "@/components/layout/PageHeader";
 import ProductPlanDetail from "@/components/products/ProductPlanDetail";
+import { buildMetadata, PRODUCT_SEO } from "@/lib/seo";
+import { productJsonLd } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
-  title: "일반장 250만원",
-  description: "빈소 마련부터 발인까지 가장 많이 선택하는 표준 3일장, 일반장 250만원. 의전도우미 3명과 헌화·차량 지원 구성을 안내합니다.",
-};
+export const metadata: Metadata = buildMetadata(PRODUCT_SEO.general);
 
 export default function GeneralProductPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd("general")) }}
+      />
       <PageHeader
         eyebrow="SERVICE"
-        title="일반장"
+        title="일반장 250만원"
         description="빈소를 포함한 표준 3일장으로 진행하는 기본 상품입니다."
         breadcrumbs={[
           { title: "장례상품", href: "/services/products/general" },

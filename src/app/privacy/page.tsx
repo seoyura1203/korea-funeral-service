@@ -3,9 +3,12 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
 import { getSiteSettings } from "@/lib/queries";
 
+import { canonicalOnly } from "@/lib/seo";
+
 export const metadata: Metadata = {
   title: "개인정보처리방침",
   description: "한국장례상조의 개인정보 수집, 이용, 보관 및 파기에 관한 안내입니다.",
+  ...canonicalOnly("/privacy"),
 };
 
 export default async function PrivacyPage() {

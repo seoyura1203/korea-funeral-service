@@ -3,9 +3,12 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
 import { getSiteSettings } from "@/lib/queries";
 
+import { canonicalOnly } from "@/lib/seo";
+
 export const metadata: Metadata = {
   title: "이용약관",
   description: "한국장례상조 웹사이트 및 서비스 이용약관입니다.",
+  ...canonicalOnly("/terms"),
 };
 
 export default async function TermsPage() {

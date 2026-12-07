@@ -6,10 +6,9 @@ import ContactForm from "@/components/contact/ContactForm";
 import { siteConfig } from "@/lib/site-config";
 import { getSiteSettings } from "@/lib/queries";
 
-export const metadata: Metadata = {
-  title: "상담문의",
-  description: "갑작스러운 장례, 24시간 언제든 전화(1670-1024)나 상담 신청으로 문의하세요. 상황에 맞는 상품과 비용을 안내해 드립니다.",
-};
+import { buildMetadata, PAGE_SEO } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata(PAGE_SEO.contact);
 
 export const revalidate = 0;
 

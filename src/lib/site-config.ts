@@ -29,6 +29,7 @@ export const trustBadges = [
 ];
 
 export const footerLinks = [
+  { title: "장례 정보", href: "/guide" },
   { title: "자주 묻는 질문", href: "/support/faq" },
   { title: "이용약관", href: "/terms" },
   { title: "개인정보처리방침", href: "/privacy" },
@@ -57,6 +58,10 @@ export const mainNav: NavItem[] = [
   {
     title: "절차안내",
     href: "/services/process",
+  },
+  {
+    title: "장례 정보",
+    href: "/guide",
   },
   // 고객후기는 SHOW_REVIEWS가 true일 때만 메뉴에 노출됩니다.
   ...(SHOW_REVIEWS ? [{ title: "고객후기", href: "/support/reviews" }] : []),
