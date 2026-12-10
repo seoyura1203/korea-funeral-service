@@ -116,7 +116,7 @@ const generalCategories: ProductCategory[] = [
     items: [
       { name: "장례지도사", desc: "1명 · 전반 1:1 케어", image: "/images/products/funeral-director.jpg" },
       { name: "입관지도사", desc: "1명 · 2인1조 입관", image: "/images/products/embalming-director.jpg" },
-      { name: "접객관리사", desc: "3명 · 1인 최대 10시간 (밤 10시 종료)", image: "/images/products/hospitality-staff.jpg" },
+      { name: "접객도우미", desc: "3명 · 1인 최대 8시간", image: "/images/products/hospitality-staff.jpg" },
       { name: "운구인력", desc: "2명 (팀장+기사 1명)", image: "/images/products/transport-crew.jpg" },
     ],
   },
@@ -173,7 +173,7 @@ const familyCategories: ProductCategory[] = [
     items: [
       { name: "장례지도사", desc: "1명 · 전반 1:1 케어", image: "/images/products/funeral-director.jpg" },
       { name: "입관지도사", desc: "1명 · 2인1조 입관", image: "/images/products/embalming-director.jpg" },
-      { name: "의전도우미", desc: "2명", image: "/images/products/hospitality-staff.jpg" },
+      { name: "접객도우미", desc: "2명 · 1인 최대 8시간", image: "/images/products/hospitality-staff.jpg" },
       { name: "운구인력", desc: "2명 (팀장+기사 1명)", image: "/images/products/transport-crew.jpg" },
     ],
   },
@@ -229,7 +229,7 @@ const vipCategories: ProductCategory[] = [
     items: [
       { name: "장례지도사", desc: "1명 · 전반 1:1 케어", image: "/images/products/funeral-director.jpg" },
       { name: "입관지도사", desc: "1명 · 2인1조 입관", image: "/images/products/embalming-director.jpg" },
-      { name: "의전도우미", desc: "4명", image: "/images/products/hospitality-staff.jpg" },
+      { name: "접객도우미", desc: "4명 · 1인 최대 8시간", image: "/images/products/hospitality-staff.jpg" },
       { name: "운구인력", desc: "2명 (팀장+기사 1명)", image: "/images/products/transport-crew.jpg" },
     ],
   },
@@ -302,19 +302,19 @@ export const planSummaryRows: Record<ProductPlanId, PlanSummaryRow[]> = {
     { label: "빈소 용품", value: "영정용 소품" },
   ],
   family: [
-    { label: "전문 인력", value: "장례지도사 1명 · 입관지도사 1명 · 의전도우미 2명 (1인 8시간)" },
+    { label: "전문 인력", value: "장례지도사 1명 · 입관지도사 1명 · 접객도우미 2명 (1인 최대 8시간)" },
     { label: "차량 지원", value: "리무진 또는 대형버스 (택1)", sub: "관내제공" },
     { label: "입관 용품", value: "오동나무 규격관, 고급수의(한국2호)", sub: "생화 꽃장식, 입관용품" },
     { label: "빈소 용품", value: "향·초·위패·방명록 일체" },
   ],
   general: [
-    { label: "전문 인력", value: "장례지도사 1명 · 입관지도사 1명 · 의전도우미 3명 (1인 8시간)" },
+    { label: "전문 인력", value: "장례지도사 1명 · 입관지도사 1명 · 접객도우미 3명 (1인 최대 8시간)" },
     { label: "차량 지원", value: "리무진 또는 대형버스 (택1)", sub: "관내제공" },
     { label: "입관 용품", value: "오동나무 특관, 고급수의(한국3호)", sub: "생화 꽃장식, 입관용품" },
     { label: "빈소 용품", value: "표준 빈소용품 일체", sub: "헌화 국화 30송이" },
   ],
   vip: [
-    { label: "전문 인력", value: "장례지도사 1명 · 입관지도사 1명 · 의전도우미 4명 (1인 8시간)" },
+    { label: "전문 인력", value: "장례지도사 1명 · 입관지도사 1명 · 접객도우미 4명 (1인 최대 8시간)" },
     { label: "차량 지원", value: "최고급 리무진 + 우등 대형버스", sub: "관내제공" },
     { label: "입관 용품", value: "오동나무 특관, 최고급수의(한국5호)", sub: "고급 생화 꽃장식, 고급용품" },
     { label: "빈소 용품", value: "고급 빈소용품 일체", sub: "헌화 국화 30송이" },

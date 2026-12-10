@@ -239,7 +239,7 @@ export default function EstimateWizard() {
       {step === 2 && (
         <div className="mt-6">
           <h3 className="text-base font-semibold">
-            회사나 종교단체에서 도우미(접객관리사)를 지원받으시나요?
+            회사나 종교단체에서 접객도우미를 지원받으시나요?
           </h3>
           <p className="mt-1 text-xs text-muted-foreground">
             지원받는 인원만큼 비용을 절감할 수 있어요. 놓치기 쉬운 부분이라
