@@ -46,7 +46,7 @@ export default async function HomePage() {
           ]),
         }}
       />
-      <HeroSection />
+      <HeroSection phone={phone} />
       <FuneralInsightSection />
       <ServiceCards />
       <MasterIntroSection />

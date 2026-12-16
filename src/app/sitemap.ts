@@ -15,6 +15,7 @@ const routes: { path: string; priority: number; changeFrequency: "weekly" | "mon
   { path: "/services/products/vip", priority: 0.9, changeFrequency: "monthly" },
   { path: "/services/process", priority: 0.8, changeFrequency: "monthly" },
   { path: "/services/estimate", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/changwon-funeral-hall", priority: 0.8, changeFrequency: "monthly" },
   ...(SHOW_REVIEWS
     ? [{ path: "/support/reviews", priority: 0.8, changeFrequency: "weekly" as const }]
     : []),
