@@ -17,7 +17,7 @@ import { getLatestReviews, getSiteSettings } from "@/lib/queries";
 import { buildMetadata, HOME_SEO } from "@/lib/seo";
 import { SHOW_REVIEWS, siteConfig } from "@/lib/site-config";
 import { homeFaqs } from "@/lib/faq-data";
-import { faqJsonLd, organizationJsonLd } from "@/lib/structured-data";
+import { faqJsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/structured-data";
 
 // 검색 결과(네이버/구글)·공유 미리보기에 쓰이는 제목·설명·대표 주소는 src/lib/seo.ts 에서 관리합니다.
 export const metadata: Metadata = buildMetadata(HOME_SEO);
@@ -43,6 +43,7 @@ export default async function HomePage() {
           __html: JSON.stringify([
             organizationJsonLd({ phone, email: settings.email || undefined }),
             faqJsonLd(homeFaqs),
+            websiteJsonLd(),
           ]),
         }}
       />

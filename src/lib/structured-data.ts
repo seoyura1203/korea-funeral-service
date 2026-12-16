@@ -31,6 +31,37 @@ function toInternational(phone: string) {
   return digits ? `+82-${phone.replace(/^0/, "")}` : phone;
 }
 
+// 메인의 FuneralHome 을 다른 페이지(회사소개 등)에서 가리킬 때 쓰는 고유 주소
+export const ORGANIZATION_ID = `${BASE_URL}/#organization`;
+
+// 사이트 자체 정보 (메인 페이지에 한 번만 넣습니다)
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${BASE_URL}/#website`,
+    name: siteConfig.name,
+    url: BASE_URL,
+    inLanguage: "ko-KR",
+    publisher: { "@id": ORGANIZATION_ID },
+  };
+}
+
+// 회사소개(/about) 페이지용 AboutPage. 메인의 FuneralHome 을 @id 로 연결합니다.
+export function aboutPageJsonLd(description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: `회사소개 - ${siteConfig.name}`,
+    url: `${BASE_URL}/about`,
+    description,
+    inLanguage: "ko-KR",
+    isPartOf: { "@id": `${BASE_URL}/#website` },
+    about: { "@id": ORGANIZATION_ID },
+    mainEntity: { "@id": ORGANIZATION_ID },
+  };
+}
+
 export function organizationJsonLd(opts?: { phone?: string; email?: string }) {
   const phone = opts?.phone || siteConfig.phone;
   const email = opts?.email || siteConfig.email;
@@ -38,8 +69,15 @@ export function organizationJsonLd(opts?: { phone?: string; email?: string }) {
   return {
     "@context": "https://schema.org",
     "@type": "FuneralHome",
+    "@id": ORGANIZATION_ID,
     name: siteConfig.name,
-    alternateName: siteConfig.nameEn,
+    legalName: siteConfig.name,
+    // 영문 이름과 예전 이름(한국의전서비스)을 함께 알려 같은 회사로 인식되게 합니다.
+    alternateName: [siteConfig.nameEn, "한국의전서비스"],
+    founder: { "@type": "Person", name: "조선필" },
+    logo: `${BASE_URL}/images/brand/logo-v2.png`,
+    // 네이버 플레이스·블로그 주소는 받으면 여기에 추가합니다.
+    sameAs: ["https://pf.kakao.com/_IXHWX"],
     description: HOME_SEO.description,
     url: BASE_URL,
     telephone: toInternational(phone),

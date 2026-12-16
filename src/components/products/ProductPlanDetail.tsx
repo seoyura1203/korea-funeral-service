@@ -19,6 +19,9 @@ import {
   productPlans,
   type ProductPlanId,
 } from "@/lib/products-data";
+import type { Faq } from "@/lib/faq-data";
+import { PRODUCT_SEO } from "@/lib/seo";
+import { faqJsonLd } from "@/lib/structured-data";
 
 export default function ProductPlanDetail({
   planId,
@@ -28,6 +31,64 @@ export default function ProductPlanDetail({
   const plan = productPlans.find((p) => p.id === planId);
   const productCategories = productCategoriesByPlan[planId];
   if (!plan) return null;
+
+  const seo = PRODUCT_SEO[planId];
+  const isMubinso = planId === "mubinso";
+  const label = `${seo.name} ${Math.round(plan.price / 10000)}만원`;
+  const priceLabel = `${Math.round(plan.price / 10000)}만원`;
+
+  // 포함: 이 페이지 '포함 품목'을 그대로 옮깁니다. (장례식장 사용 항목은 별도 비용이라 제외)
+  const included = productCategories
+    .filter((c) => !c.title.startsWith("장례식장 사용"))
+    .flatMap((c) => c.items.map((it) => (it.desc ? `${it.name} (${it.desc})` : it.name)));
+
+  // 따로 드는 비용·고르시면 추가: 기존 '안내 사항' 문장 안에서만 옮겨 적었습니다.
+  const costColumns = [
+    { title: `${priceLabel}에 포함`, items: included },
+    {
+      title: "따로 드는 비용 (상주 부담)",
+      items: [
+        isMubinso
+          ? "장례식장 사용료 평균 50~60만원 (안치실 · 입관실 · 폐기물 처리)"
+          : "장례식장 이용 비용",
+        "화장장 · 장지 이용료",
+        "자택에서 모실 때 이송비 · 검안 비용",
+      ],
+    },
+    {
+      title: "고르시면 추가",
+      items: [
+        "고급 수의 · 고급 관 · 고급 함",
+        "차량 추가",
+        "종교별 의식",
+        ...(isMubinso ? [] : ["매장"]),
+        "3일 넘게 진행할 때 (3일장 기준)",
+      ],
+    },
+  ];
+
+  const faqs: Faq[] = [
+    {
+      q: `${priceLabel}에 장례식장 비용도 들어 있나요?`,
+      a: isMubinso
+        ? "아니요. 장례식장 사용료(안치실 · 입관실 · 폐기물 처리)는 상주께서 장례식장에 따로 내시며, 평균 50~60만원입니다."
+        : "아니요. 장례식장 이용 비용은 상주 부담으로, 장례식장에 따로 내십니다.",
+    },
+    {
+      q: "미리 가입해야 하나요?",
+      a: "아니요. 후불제라 가입비나 월 납입금이 없습니다. 장례가 생겼을 때 연락 주시면 되고, 비용은 발인 전에 정산합니다.",
+    },
+    {
+      q: "원하는 장례식장에서 진행할 수 있나요?",
+      a: isMubinso
+        ? "네. 창원 어느 장례식장이든 정하신 곳으로 장례지도사가 갑니다. 무빈소장은 빈소를 차리지 않고 안치실과 입관실을 이용합니다."
+        : "네. 창원 어느 장례식장이든 정하신 곳으로 장례지도사가 갑니다.",
+    },
+    {
+      q: "집에서 돌아가셨으면 어떻게 하나요?",
+      a: "먼저 112에 신고해 사망 확인과 검안 안내를 받으시고 저희에게 연락 주세요. 자택에서 이송할 경우 이송비와 검안 비용은 따로 듭니다.",
+    },
+  ];
 
   return (
     <>
@@ -133,34 +194,81 @@ export default function ProductPlanDetail({
         </div>
       </section>
 
-      {/* 안내 사항 */}
+      {/* 포함된 것과 따로 드는 비용 (기존 '안내 사항' 문장과 포함 품목을 표로 정리) */}
+      <section className="pb-12 pt-0 md:pb-16">
+        <div className="container">
+          <div className="mx-auto max-w-5xl">
+            <h2 className="font-serif text-xl font-bold md:text-2xl">
+              {label}에 포함된 것과 따로 드는 비용
+            </h2>
+            <table className="mt-5 w-full border-collapse text-left text-sm leading-relaxed">
+              <thead className="hidden md:table-header-group">
+                <tr>
+                  {costColumns.map((c) => (
+                    <th
+                      key={c.title}
+                      scope="col"
+                      className="border border-border bg-secondary/50 px-4 py-3 font-bold"
+                    >
+                      {c.title}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="block md:table-row">
+                  {costColumns.map((c) => (
+                    <td
+                      key={c.title}
+                      className="mb-3 block rounded-xl border border-border bg-card px-4 py-4 align-top md:mb-0 md:table-cell md:w-1/3 md:rounded-none"
+                    >
+                      <p className="mb-2 font-bold md:hidden">{c.title}</p>
+                      <ul className="space-y-1.5 text-muted-foreground">
+                        {c.items.map((it) => (
+                          <li key={it} className="flex gap-2">
+                            <span aria-hidden="true">·</span>
+                            <span>{it}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </td>
+                  ))}
+                </tr>
+              </tbody>
+            </table>
+            <p className="mt-4 text-sm font-semibold text-foreground">
+              금액이 달라지는 항목은 정하기 전에 먼저 안내합니다. 장례 비용은 발인 전에 정산합니다.
+            </p>
+            {planId !== "mubinso" && (
+              <p className="mt-1 text-sm text-muted-foreground">
+                고인 전용 리무진은 1차 장지(화장 시: 화장장, 매장 시: 매장지)까지입니다.
+              </p>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* 자주 묻는 질문 (글은 HTML 에 들어 있고, 눌러서 펼쳐 봅니다) */}
       <section className="pb-16 pt-0 md:pb-20">
         <div className="container">
-          <div className="rounded-xl border border-border bg-secondary/30 p-6 md:p-8">
-            <h3 className="font-serif text-base font-bold">안내 사항</h3>
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
-              <li>* 장례 비용은 발인 전에 정산합니다.</li>
-              <li>* 장례식장 이용 비용은 상주 부담입니다.</li>
-              <li>
-                * 추가 비용은 화장, 매장 및 종교별 의식(고급 수의, 고급 관, 고급
-                함, 차량 추가 등)에 따라 고객님의 선택에 맞춰 사전 안내 후
-                결정됩니다.
-              </li>
-              <li>
-                * 자택에서 이송할 경우 이송비 및 검안 비용이 별도로
-                청구됩니다.
-              </li>
-              <li>
-                * 본 상품의 장례서비스 기간은 3일장 기준이며, 기준일 초과 시
-                추가 요금이 발생할 수 있습니다.
-              </li>
-              {planId !== "mubinso" && (
-                <li>
-                  * 고인 전용 리무진은 1차 장지(화장 시 : 화장장, 매장 시 :
-                  매장지)까지 입니다.
-                </li>
-              )}
-            </ul>
+          <div className="mx-auto max-w-5xl">
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faqs)) }}
+            />
+            <h2 className="font-serif text-xl font-bold md:text-2xl">
+              {seo.name} 자주 묻는 질문
+            </h2>
+            <div className="mt-5 space-y-3">
+              {faqs.map((f) => (
+                <details key={f.q} className="rounded-xl border border-border bg-card px-5 py-4">
+                  <summary className="cursor-pointer font-bold">{f.q}</summary>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground md:text-base">
+                    {f.a}
+                  </p>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>

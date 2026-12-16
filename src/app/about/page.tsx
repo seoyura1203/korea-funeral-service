@@ -12,16 +12,32 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { history } from "@/lib/history-data";
+import { aboutPageJsonLd } from "@/lib/structured-data";
 
 import { buildMetadata, PAGE_SEO } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata(PAGE_SEO.about);
 
+// "한국장례상조는 어떤 곳인가요?" 정의문. 검색엔진·AI가 회사를 설명할 때 그대로 인용할 수 있도록
+// 글자로 넣습니다. (llms.txt 의 정의문과 같은 문장)
+const DEFINITION =
+  "한국장례상조(구 한국의전서비스)는 경남 창원에서 운영하는 후불제 장례 업체입니다. 미리 가입하거나 매달 내는 돈 없이, 장례가 생겼을 때 상담하고 발인 전에 정산합니다.";
+
+const companyFacts: { label: string; value: string }[] = [
+  { label: "상호", value: "한국장례상조 (옛 이름: 한국의전서비스)" },
+  { label: "대표", value: "조선필" },
+  { label: "본사", value: "경상남도 창원시 의창구 의창대로211번길 2, 202호" },
+  { label: "운영 방식", value: "후불제 장례 · 미리 받는 돈(선수금) 없음 · 발인 전 정산" },
+  { label: "서비스 지역", value: "창원 전 지역 (의창구 · 성산구 · 마산합포구 · 마산회원구 · 진해구)" },
+  { label: "상담", value: "연중무휴 24시간 · 전화 1670-1024 · 카카오톡 상담" },
+  { label: "사업자 정보", value: "사업자등록번호 586-99-01924 · 통신판매업 신고 제2026-마산회원-0281호" },
+];
+
 const values = [
   {
     icon: ShieldCheck,
     title: "정직한 비용",
-    desc: "추가 비용 없이 처음 안내드린 견적 그대로 책임집니다.",
+    desc: "견적을 드릴 때 상품에 포함된 것과 장례식장 사용료처럼 따로 드는 비용을 처음부터 나눠 안내합니다. 선택에 따라 달라지는 항목은 정하기 전에 금액을 먼저 말씀드립니다.",
   },
   {
     icon: HeartHandshake,
@@ -43,6 +59,10 @@ const values = [
 export default function AboutPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageJsonLd(DEFINITION)) }}
+      />
       <PageHeader
         eyebrow="ABOUT"
         title="회사소개"
@@ -52,6 +72,33 @@ export default function AboutPage() {
 
       {/* 명장 소개 (메인페이지와 동일한 섹션) */}
       <MasterIntroSection />
+
+      {/* 회사 정의와 기본 정보 (글자 표) */}
+      <section className="section-padding">
+        <div className="container">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="font-serif text-2xl font-bold md:text-3xl">
+              한국장례상조는 어떤 곳인가요?
+            </h2>
+            <p className="mt-6 leading-loose text-foreground/90">{DEFINITION}</p>
+            <table className="mt-8 w-full border-collapse overflow-hidden rounded-xl border border-border text-left text-sm md:text-base">
+              <tbody>
+                {companyFacts.map((f) => (
+                  <tr key={f.label} className="border-b border-border last:border-b-0">
+                    <th
+                      scope="row"
+                      className="w-24 bg-secondary/50 px-4 py-3 align-top font-semibold md:w-36"
+                    >
+                      {f.label}
+                    </th>
+                    <td className="px-4 py-3 leading-relaxed text-foreground/90">{f.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
 
       {/* 인사말 */}
       <section className="section-padding">
