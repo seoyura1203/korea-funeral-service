@@ -66,7 +66,7 @@ export default function GuideList({
           이 카테고리의 글을 준비하고 있습니다.
         </p>
       ) : (
-        <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+        <ul className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
           {visible.map((g) => (
             <li key={g.slug} className="flex">
               <Link

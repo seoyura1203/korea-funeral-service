@@ -31,7 +31,7 @@ export default function GuideListPage() {
 
       <section className="section-padding pt-8 md:pt-10">
         <div className="container">
-          <div className="mx-auto max-w-3xl">
+          <div className="mx-auto max-w-6xl">
             <GuideList items={items} categories={GUIDE_CATEGORIES} />
           </div>
         </div>
