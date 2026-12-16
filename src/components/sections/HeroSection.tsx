@@ -81,7 +81,7 @@ export default function HeroSection({ phone = siteConfig.phone }: { phone?: stri
       </div>
 
       {/* 상조 가입 전 흔한 불안 요소 - 말풍선 3개 (첫 화면 아래로 이동) */}
-      <div className="relative space-y-5 border-t border-white/10 bg-black px-6 pb-10 pt-14 md:pb-14 md:pt-20">
+      <div className="relative space-y-5 bg-black px-6 pb-10 pt-14 md:pb-14 md:pt-20">
         <div className="mx-auto max-w-2xl">
           <h2 className="pb-1 text-center font-serif text-[2rem] font-bold leading-snug text-white md:text-4xl">
             장례, 우리는 왜 미리 준비하기 어려울까요?
