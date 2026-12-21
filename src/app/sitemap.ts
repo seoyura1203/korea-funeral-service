@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // 장례 정보 목록(/guide) 소개 문단을 고친 날. 새 글이 더 최근이면 그 날짜를 씁니다.
-  const GUIDE_LIST_UPDATED = "2026-12-16";
+  const GUIDE_LIST_UPDATED = "2026-12-22";
 
   // '장례 정보' 글은 content/guide 파일을 읽어 자동으로 추가합니다. (lastmod = 글의 updated)
   const guides = getAllGuides();
