@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 
 import { productPlans } from "@/lib/products-data";
 import { buildMetadata, PAGE_SEO } from "@/lib/seo";
@@ -89,6 +89,11 @@ export default function ChangwonFuneralHallPage() {
 
         <section className="mt-14">
           <h2 className="font-serif text-xl font-bold md:text-2xl">창원 지역 장례식장</h2>
+          <p className="mt-2 leading-relaxed text-muted-foreground">
+            유족께서 정하신 장례식장에서 진행을 돕습니다.
+            <br />
+            목록에 없는 장례식장도 가능하며, 장례식장 선정도 도와드립니다.
+          </p>
           <div className="mt-5 divide-y divide-border rounded-xl border border-border bg-card">
             {hallsByDistrict.map((g) => (
               <div key={g.district} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:gap-6">
@@ -99,25 +104,6 @@ export default function ChangwonFuneralHallPage() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">
-            위 장례식장과 제휴 관계가 아니며, 유족께서 정하신 장례식장에서 진행을 돕습니다.
-            목록에 없는 장례식장도 가능합니다.
-          </p>
-        </section>
-
-        <section className="mt-14">
-          <h2 className="font-serif text-xl font-bold md:text-2xl">진행 순서</h2>
-          <ol className="mt-5 grid gap-3 sm:grid-cols-3">
-            {steps.map((s, i) => (
-              <li key={s.title} className="rounded-xl border border-border bg-card p-5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
-                  {i + 1}
-                </span>
-                <p className="mt-3 font-bold">{s.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-              </li>
-            ))}
-          </ol>
         </section>
 
         <section className="mt-14">
@@ -127,16 +113,44 @@ export default function ChangwonFuneralHallPage() {
               <Link
                 key={p.id}
                 href={`/services/products/${p.id}`}
-                className="rounded-xl border border-border bg-card p-5 text-center transition hover:border-primary"
+                className="group flex flex-col overflow-hidden rounded-xl border border-primary/40 bg-card text-center shadow-sm transition hover:border-primary hover:shadow-md active:scale-[0.98]"
               >
-                <p className="font-bold">{p.name}</p>
-                <p className="mt-1 text-xl font-bold text-primary">{manwon(p.price)}</p>
+                <span className="px-3 pb-4 pt-5">
+                  <span className="block font-bold">{p.name}</span>
+                  <span className="mt-1 block text-2xl font-bold text-primary">{manwon(p.price)}</span>
+                </span>
+                <span className="mt-auto flex items-center justify-center gap-1 bg-primary px-3 py-3 text-sm font-semibold text-primary-foreground">
+                  자세히 보기
+                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
               </Link>
             ))}
           </div>
-          <p className="mt-3 text-sm text-muted-foreground">
-            월 납입금 0원 후불제입니다. 장례식장 사용료와 화장시설 사용료는 별도입니다.
-          </p>
+        </section>
+
+        <section className="mt-14">
+          <h2 className="font-serif text-xl font-bold md:text-2xl">진행 순서</h2>
+          <ol className="mt-5 grid gap-5 sm:grid-cols-3">
+            {steps.map((s, i) => (
+              <li key={s.title} className="relative rounded-xl border border-border bg-card px-4 py-3">
+                <p className="font-bold">
+                  {i + 1}. {s.title}
+                </p>
+                <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                {/* 다음 단계로 이어지는 삼각형: 모바일은 아래쪽, PC는 오른쪽을 가리킵니다. */}
+                {i < steps.length - 1 && (
+                  <svg
+                    viewBox="0 0 12 8"
+                    className="absolute left-1/2 top-full mt-1.5 h-2 w-3 -translate-x-1/2 text-primary sm:left-full sm:top-1/2 sm:ml-1 sm:mt-0 sm:-translate-y-1/2 sm:translate-x-0 sm:-rotate-90"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M0 0h12L6 8z" />
+                  </svg>
+                )}
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section className="mt-14">
