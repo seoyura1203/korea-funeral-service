@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 
@@ -41,6 +42,13 @@ const faqs = [
   },
 ];
 
+// 검정에서 흰색으로 넘어가는 배경. 시작과 끝이 천천히 풀리도록 투명도를 곡선으로 나눴습니다.
+const FADE_TO_WHITE = `linear-gradient(to bottom, ${[
+  0, 0.009, 0.058, 0.163, 0.317, 0.5, 0.683, 0.837, 0.942, 0.991, 1,
+]
+  .map((alpha, i) => `rgba(255,255,255,${alpha}) ${i * 9.8}%`)
+  .join(", ")})`;
+
 const manwon = (price: number) => `${Math.round(price / 10000)}만원`;
 
 function ContactButtons() {
@@ -75,35 +83,71 @@ export default function ChangwonFuneralHallPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(faqs)) }}
       />
-      <div className="container max-w-3xl pb-16 pt-10 md:pb-24 md:pt-14">
-        <h1 className="text-balance text-center font-serif text-2xl font-bold leading-snug md:text-3xl">
-          창원 어느 장례식장에서도 한국장례상조와 장례를 치를 수 있습니다
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-center leading-relaxed text-muted-foreground">
-          고객님이 정하신 장례식장으로 담당 장례지도사가 24시간 찾아갑니다.
-          <br className="hidden sm:block" /> 병원 장례식장이든 공설 장례식장이든, 유족께서 정하신 곳에서 장례를 진행합니다.
-        </p>
-        <div className="mt-7">
-          <ContactButtons />
+      {/* 첫 화면: 메인 페이지와 같은 검은 배경에서 아래 흰색으로 이어집니다. */}
+      <div className="relative overflow-hidden bg-[linear-gradient(#000_calc(100%-6px),#fff_0)] text-white">
+        {/* 국화 사진(장식): 모바일은 오른쪽 위와 왼쪽 아래, PC는 오른쪽 하나만 */}
+        <Image
+          src="/images/funeral-hall-chrysanthemum-dark.jpg"
+          alt=""
+          width={1400}
+          height={1400}
+          priority
+          sizes="(min-width: 1024px) 640px, 320px"
+          className="pointer-events-none absolute -right-[162px] -top-[66px] w-[316px] lg:-right-[150px] lg:-top-[110px] lg:w-[640px] max-w-none opacity-60 mix-blend-screen"
+        />
+        <Image
+          src="/images/funeral-hall-chrysanthemum-dark.jpg"
+          alt=""
+          width={1400}
+          height={1400}
+          sizes="320px"
+          className="pointer-events-none absolute -left-[132px] bottom-[20px] w-[316px] lg:hidden max-w-none opacity-60 mix-blend-screen"
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[310px] md:h-[400px]"
+          style={{ backgroundImage: FADE_TO_WHITE }}
+        />
+        <div className="container relative max-w-3xl pb-44 pt-12 text-center md:pb-72 md:pt-20">
+          <h1 className="text-balance font-serif text-[1.65rem] font-bold leading-snug md:text-4xl md:leading-snug">
+            창원 어느 장례식장에서도 한국장례상조와 장례를 치를 수 있습니다
+          </h1>
+          <p className="mt-6 text-balance leading-relaxed text-white/85">
+            유족께서 정하신 장례식장으로 장례지도사가 24시간 찾아갑니다.
+            <br />
+            병원 장례식장이든, 공설 장례식장이든, 유족께서 정하신 곳에서 장례를 진행합니다.
+            <br />
+            결정이 어려운 경우 장례식장 선정도 도와드립니다.
+          </p>
+          <div className="mx-auto mt-8 max-w-[290px] sm:max-w-xl">
+            <ContactButtons />
+          </div>
         </div>
+      </div>
 
-        <section className="mt-14">
+      <div className="container max-w-5xl pb-16 md:pb-24">
+        <section>
           <h2 className="font-serif text-xl font-bold md:text-2xl">창원 지역 장례식장</h2>
           <p className="mt-2 leading-relaxed text-muted-foreground">
-            유족께서 정하신 장례식장에서 진행을 돕습니다.
-            <br />
-            목록에 없는 장례식장도 가능하며, 장례식장 선정도 도와드립니다.
+            많이 찾는 장례식장 목록이며, 목록에 없는 장례식장도 가능합니다.
           </p>
-          <div className="mt-5 divide-y divide-border rounded-xl border border-border bg-card">
+          <dl className="mt-5 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
             {hallsByDistrict.map((g) => (
-              <div key={g.district} className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:gap-6">
-                <p className="w-28 shrink-0 font-bold">{g.district}</p>
-                <p className="text-muted-foreground">
-                  {g.halls.map((h) => `${h} 장례식장`).join(", ")}
-                </p>
+              <div key={g.district} className="flex">
+                <dt className="flex w-[5.75rem] shrink-0 items-center bg-accent/60 px-3 py-3.5 text-[0.95rem] font-bold text-primary md:w-36 md:px-6">
+                  {g.district}
+                </dt>
+                <dd className="px-4 py-3 text-[0.95rem] leading-relaxed md:px-6 md:py-3.5 md:text-base">
+                  {g.halls.map((h, i) => (
+                    <span key={h}>
+                      <span className="inline-block">
+                        {h} 장례식장{i < g.halls.length - 1 && ","}
+                      </span>{" "}
+                    </span>
+                  ))}
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </section>
 
         <section className="mt-14">
@@ -132,7 +176,7 @@ export default function ChangwonFuneralHallPage() {
           <h2 className="font-serif text-xl font-bold md:text-2xl">진행 순서</h2>
           <ol className="mt-5 grid gap-5 sm:grid-cols-3">
             {steps.map((s, i) => (
-              <li key={s.title} className="relative rounded-xl border border-border bg-card px-4 py-3">
+              <li key={s.title} className="relative rounded-xl bg-secondary/70 px-4 py-3.5 md:px-5 md:py-5">
                 <p className="font-bold">
                   {i + 1}. {s.title}
                 </p>
@@ -155,10 +199,10 @@ export default function ChangwonFuneralHallPage() {
 
         <section className="mt-14">
           <h2 className="font-serif text-xl font-bold md:text-2xl">자주 묻는 질문</h2>
-          <div className="mt-5 space-y-3">
+          <div className="mt-4 divide-y divide-border border-y border-border">
             {faqs.map((f) => (
-              <details key={f.q} className="group rounded-xl border border-border bg-card px-5 py-4" open>
-                <summary className="cursor-pointer list-none font-bold">Q. {f.q}</summary>
+              <details key={f.q} className="py-4 md:py-5" open>
+                <summary className="cursor-pointer list-none text-lg font-bold">Q. {f.q}</summary>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{f.a}</p>
               </details>
             ))}
