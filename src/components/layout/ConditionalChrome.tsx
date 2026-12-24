@@ -9,6 +9,7 @@ import Header from "@/components/layout/Header";
 import MobileStickyBar from "@/components/layout/MobileStickyBar";
 import NaverAnalytics from "@/components/layout/NaverAnalytics";
 import GoogleTag from "@/components/layout/GoogleTag";
+import MicrosoftClarity from "@/components/layout/MicrosoftClarity";
 
 /**
  * /admin 경로에서는 공개 사이트의 헤더/푸터/모바일 하단바를 숨깁니다.
@@ -43,6 +44,7 @@ export default function ConditionalChrome({
       <MobileStickyBar phone={phone} />
       <NaverAnalytics />
       <GoogleTag />
+      <MicrosoftClarity />
     </>
   );
 }
